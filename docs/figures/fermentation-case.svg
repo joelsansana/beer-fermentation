@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 536"
+    role="img" aria-labelledby="title desc">
+<title id="title">Two batches run slow, but only one falls short at the endpoint</title>
+<desc id="desc">Invented data. Both candidates trigger a review at 48 hours.
+The slow run reaches the example targets by 168 hours; the lower conversion run does not.</desc>
+<rect width="1000" height="536" rx="20" fill="#f2f6f7"/>
+<rect x="28" y="119" width="630" height="368" rx="14" fill="#fff"/>
+<rect x="675" y="119" width="297" height="368" rx="14" fill="#fff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="32.00" y="35.00" fill="#086786" font-size="14" text-anchor="start" font-weight="700">FERMENTATION  /  SYNTHETIC CASE STUDY</text>
+<text x="31.00" y="76.00" fill="#102b3a" font-size="35" text-anchor="start" font-weight="700">Behind schedule or below target?</text>
+<text x="32.00" y="101.00" fill="#455e69" font-size="16" text-anchor="start" font-weight="400">The same early warning can lead to different decisions at the endpoint.</text>
+<text x="46.00" y="147.00" fill="#102b3a" font-size="17" text-anchor="start" font-weight="700">Fermentable sugar consumed  ·  g/L</text>
+<line x1="88.00" y1="443.00" x2="640.00" y2="443.00" stroke="#dae3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="75.00" y="448.00" fill="#455e69" font-size="13" text-anchor="end" font-weight="400">0</text>
+<line x1="88.00" y1="375.75" x2="640.00" y2="375.75" stroke="#dae3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="75.00" y="380.75" fill="#455e69" font-size="13" text-anchor="end" font-weight="400">20</text>
+<line x1="88.00" y1="308.50" x2="640.00" y2="308.50" stroke="#dae3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="75.00" y="313.50" fill="#455e69" font-size="13" text-anchor="end" font-weight="400">40</text>
+<line x1="88.00" y1="241.25" x2="640.00" y2="241.25" stroke="#dae3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="75.00" y="246.25" fill="#455e69" font-size="13" text-anchor="end" font-weight="400">60</text>
+<line x1="88.00" y1="174.00" x2="640.00" y2="174.00" stroke="#dae3e7" stroke-width="1" stroke-dasharray="none"/>
+<text x="75.00" y="179.00" fill="#455e69" font-size="13" text-anchor="end" font-weight="400">80</text>
+<text x="88.00" y="463.00" fill="#455e69" font-size="13" text-anchor="middle" font-weight="400">0</text>
+<text x="166.86" y="463.00" fill="#455e69" font-size="13" text-anchor="middle" font-weight="400">24</text>
+<text x="245.71" y="463.00" fill="#455e69" font-size="13" text-anchor="middle" font-weight="400">48</text>
+<text x="324.57" y="463.00" fill="#455e69" font-size="13" text-anchor="middle" font-weight="400">72</text>
+<text x="403.43" y="463.00" fill="#455e69" font-size="13" text-anchor="middle" font-weight="400">96</text>
+<text x="482.29" y="463.00" fill="#455e69" font-size="13" text-anchor="middle" font-weight="400">120</text>
+<text x="561.14" y="463.00" fill="#455e69" font-size="13" text-anchor="middle" font-weight="400">144</text>
+<text x="640.00" y="463.00" fill="#455e69" font-size="13" text-anchor="middle" font-weight="400">168</text>
+<text x="366.00" y="481.00" fill="#455e69" font-size="13" text-anchor="middle" font-weight="400">Hours since batch start</text>
+<polygon points="88.00,443.00 166.86,281.47 245.71,222.05 324.57,200.16 403.43,190.54 482.29,186.64 561.14,185.10 640.00,184.49 640.00,191.32 561.14,192.02 482.29,193.77 403.43,198.01 324.57,208.33 245.71,233.55 166.86,297.27 88.00,443.00" fill="#cfe1d5" stroke="#496854" stroke-width="1" stroke-opacity=".6"/>
+<line x1="245.71" y1="443.00" x2="245.71" y2="174.00" stroke="#455e69" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="253.71" y="427.00" fill="#455e69" font-size="13" text-anchor="start" font-weight="700">Review at 48 h</text>
+<polyline points="88.00,443.00 166.86,337.38 245.71,275.41 324.57,239.03 403.43,217.71 482.29,205.20 561.14,197.87 640.00,193.57" fill="none" stroke="#086786" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="88.00" cy="443.00" r="3" fill="#086786"/>
+<circle cx="166.86" cy="337.38" r="3" fill="#086786"/>
+<circle cx="245.71" cy="275.41" r="3" fill="#086786"/>
+<circle cx="324.57" cy="239.03" r="3" fill="#086786"/>
+<circle cx="403.43" cy="217.71" r="3" fill="#086786"/>
+<circle cx="482.29" cy="205.20" r="3" fill="#086786"/>
+<circle cx="561.14" cy="197.87" r="3" fill="#086786"/>
+<circle cx="640.00" cy="193.57" r="3" fill="#086786"/>
+<polyline points="88.00,443.00 166.86,338.73 245.71,288.36 324.57,264.01 403.43,252.25 482.29,246.56 561.14,243.81 640.00,242.49" fill="none" stroke="#ac4826" stroke-width="3" stroke-dasharray="8 5"/>
+<circle cx="88.00" cy="443.00" r="3" fill="#ac4826"/>
+<circle cx="166.86" cy="338.73" r="3" fill="#ac4826"/>
+<circle cx="245.71" cy="288.36" r="3" fill="#ac4826"/>
+<circle cx="324.57" cy="264.01" r="3" fill="#ac4826"/>
+<circle cx="403.43" cy="252.25" r="3" fill="#ac4826"/>
+<circle cx="482.29" cy="246.56" r="3" fill="#ac4826"/>
+<circle cx="561.14" cy="243.81" r="3" fill="#ac4826"/>
+<circle cx="640.00" cy="242.49" r="3" fill="#ac4826"/>
+<text x="695.00" y="148.00" fill="#102b3a" font-size="17" text-anchor="start" font-weight="700">Endpoint checks  ·  168 h</text>
+<line x1="695.00" y1="166.00" x2="952.00" y2="166.00" stroke="#dae3e7" stroke-width="1" stroke-dasharray="none"/>
+<line x1="695.00" y1="195.00" x2="721.00" y2="195.00" stroke="#086786" stroke-width="3" stroke-dasharray="none"/>
+<text x="733.00" y="200.00" fill="#086786" font-size="16" text-anchor="start" font-weight="700">Slow, meets screen</text>
+<text x="695.00" y="224.00" fill="#102b3a" font-size="15" text-anchor="start" font-weight="400">74.2 g/L sugar consumed</text>
+<text x="695.00" y="247.00" fill="#102b3a" font-size="15" text-anchor="start" font-weight="400">0.46 g/g apparent ethanol yield</text>
+<text x="695.00" y="269.00" fill="#455e69" font-size="14" text-anchor="start" font-weight="400">0.071 mg/L diacetyl marker</text>
+<line x1="695.00" y1="309.00" x2="721.00" y2="309.00" stroke="#ac4826" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="733.00" y="314.00" fill="#ac4826" font-size="16" text-anchor="start" font-weight="700">Endpoint shortfall</text>
+<text x="695.00" y="338.00" fill="#102b3a" font-size="15" text-anchor="start" font-weight="400">59.6 g/L sugar consumed</text>
+<text x="695.00" y="361.00" fill="#102b3a" font-size="15" text-anchor="start" font-weight="400">0.34 g/g apparent ethanol yield</text>
+<text x="695.00" y="383.00" fill="#455e69" font-size="14" text-anchor="start" font-weight="400">0.210 mg/L diacetyl marker</text>
+<rect x="695" y="419" width="24" height="12" fill="#cfe1d5"/>
+<text x="728.00" y="430.00" fill="#455e69" font-size="13" text-anchor="start" font-weight="400">Range from six reference batches</text>
+<text x="695.00" y="453.00" fill="#455e69" font-size="13" text-anchor="start" font-weight="400">Illustrative screen, not release criteria.</text>
+<text x="32.00" y="514.00" fill="#455e69" font-size="13" text-anchor="start" font-weight="400">Invented trajectories and thresholds. Points are scheduled readings; lines are visual guides.</text>
+</g>
+</svg>

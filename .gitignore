@@ -51,3 +51,4 @@ presentations/
 *.svg
 
 !/data/synthetic/fermentation.csv
+!/docs/figures/fermentation-case.svg

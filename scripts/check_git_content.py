@@ -10,8 +10,14 @@ from pathlib import PurePosixPath
 MAX_BYTES = 512 * 1024
 TEXT_SUFFIXES = {".py", ".md", ".toml"}
 TEXT_ROOT_FILES = {".gitignore", "uv.lock"}
-SYNTHETIC_FIXTURE = b"data/synthetic/fermentation.csv"
-SYNTHETIC_SHA256 = "fc42ba76507255ecca7d567fecd15cd4b7033a17d07ae2c6f504820aad00c2f1"
+REVIEWED_ASSETS = {
+    b"data/synthetic/fermentation.csv": (
+        "fc42ba76507255ecca7d567fecd15cd4b7033a17d07ae2c6f504820aad00c2f1"
+    ),
+    b"docs/figures/fermentation-case.svg": (
+        "ba588b72babe30c7abc1bb20f2b431305bf97de4234651f94f18436f1e888515"
+    ),
+}
 BLOCKED_PARTS = set(
     "data datasets inputs outputs reports notebooks spreadsheets presentations"
     " scratch .scratch .venv build dist __pycache__ .pytest_cache .ruff_cache".split()
@@ -95,7 +101,8 @@ def _staged_violations() -> tuple[int, list[str]]:
         if mode not in (b"100644", b"100755"):
             violations.append(f"{name}: non-regular staged path (symlink or other special mode)")
             continue
-        if raw_path != SYNTHETIC_FIXTURE and not _allowed_path(raw_path):
+        approved_hash = REVIEWED_ASSETS.get(raw_path)
+        if approved_hash is None and not _allowed_path(raw_path):
             violations.append(
                 f"{name}: blocked path (only project source and documentation allowed)"
             )
@@ -110,10 +117,8 @@ def _staged_violations() -> tuple[int, list[str]]:
             blob = _git("cat-file", "blob", oid.decode("ascii"))
             if not _plain_text(blob):
                 violations.append(f"{name}: staged blob is not UTF-8 text")
-            elif raw_path == SYNTHETIC_FIXTURE and hashlib.sha256(blob).hexdigest() != (
-                SYNTHETIC_SHA256
-            ):
-                violations.append(f"{name}: does not match the reviewed synthetic fixture")
+            elif approved_hash is not None and hashlib.sha256(blob).hexdigest() != approved_hash:
+                violations.append(f"{name}: does not match the reviewed synthetic asset")
     return len(set(paths)), violations
 
 

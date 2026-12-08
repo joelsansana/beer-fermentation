@@ -7,6 +7,7 @@ import pytest
 
 GUARD = Path(__file__).resolve().parents[1] / "scripts" / "check_git_content.py"
 FIXTURE = Path(__file__).resolve().parents[1] / "data/synthetic/fermentation.csv"
+FIGURE = Path(__file__).resolve().parents[1] / "docs/figures/fermentation-case.svg"
 LIMIT = 512 * 1024
 
 
@@ -110,14 +111,13 @@ def test_guard_handles_newline_in_staged_path(sandbox, disposable_git):
     assert repr(name) in result.stderr
 
 
-def test_only_the_approved_fixture_is_allowed_even_under_the_synthetic_path(
-    sandbox, disposable_git
-):
+@pytest.mark.parametrize("asset", [FIXTURE, FIGURE], ids=["csv", "svg"])
+def test_only_the_reviewed_asset_bytes_are_allowed(sandbox, disposable_git, asset):
     git, guard = disposable_git
-    name = "data/synthetic/fermentation.csv"
+    name = asset.relative_to(GUARD.parents[1]).as_posix()
     actual = sandbox / name
     actual.parent.mkdir(parents=True)
-    actual.write_bytes(FIXTURE.read_bytes())
+    actual.write_bytes(asset.read_bytes())
     git("add", "--", name)
     assert guard().returncode == 0
     actual.write_text("invented,replacement\n1,2\n")

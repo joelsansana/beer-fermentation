@@ -1,10 +1,35 @@
-# Beer Fermentation
+# Beer fermentation: behind schedule or below target?
 
-Python workflows for investigating an engineering question: **are successive batches merely slower, or do they finish with lower sugar conversion, lower ethanol yield, or a different flavour-marker profile?** Start with the [engineering guide](docs/problem.md) for what to measure and what not to infer. This repository contains **synthetic data only**. The planted effects are not evidence about a brewery.
+A batch is behind its usual fermentation curve. **Should the operator watch it more closely, or should quality investigate a lower final conversion?** This case shows why the same early signal can lead to different decisions. All examples are synthetic; this is not a brewery result or a live deployment.
 
-## Run the synthetic workflow
+![Synthetic fermentation case: both batches trigger review at 48 hours; only one misses the endpoint screen at 168 hours.](docs/figures/fermentation-case.svg)
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). Initial setup downloads the locked dependencies from PyPI. The CLI itself does not use the network.
+## The operator sees one signal; quality sees two outcomes
+
+1. **At 48 hours, review both runs.** Compare batches from a common start event against six comparable reference runs. A review is triggered after two scheduled readings more than 4 g/L below the reference range. First check whether the signal is current and the batch has been aligned correctly. The alert does not predict a failure or change the process automatically.
+2. **At 168 hours, check the measured endpoint.** The slow run consumed **74.2 g/L** of sugar at **0.46 g/g** apparent ethanol yield and met the example screen. The other run consumed **59.6 g/L** at **0.34 g/g** and missed the screen. In a plant, quality would review the assays and the mass balance before deciding what to do with the batch. A missing endpoint is an open item, not a miss.
+3. **Investigate flavour separately.** The second run also had a higher invented diacetyl measurement. That flags a lab or sensory follow-up; it does not establish that the beer tasted different. The yield calculation assumes constant liquid volume and is not ABV.
+
+## From analysis to a plant pilot
+
+The Python replay separates when a sample was taken from when its result became available. Tests show that later observations cannot change the call at 48 hours, and that a missing or delayed measurement is not silently filled. The [pilot plan](docs/pilot.md) covers the historian and lab data to ask for, who would own the alert, and how to measure whether it helps before rolling it out to another line.
+
+The supporting [chemometrics work](docs/methods.md) covers missing values, PCA, functional PCA and PLS. Replaying the legacy PLS exposed a validation problem: training and test rows could share a batch. The alternative separates whole batches. It estimates elapsed day, not end-of-batch quality, and is not part of the alert above. The [engineering guide](docs/problem.md) explains the measurement and mass-balance assumptions.
+
+## Replay the shift, then reveal the endpoint
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). Initial setup downloads the locked dependencies from PyPI. The renderer takes no data input and does not use the network.
+
+```sh
+uv run --locked python -m beer_fermentation.batch_case --as-of 48
+uv run --locked python -m beer_fermentation.batch_case --as-of 168
+mkdir -p outputs
+uv run --locked python scripts/render_case_study.py --output outputs/fermentation-case.svg
+```
+
+## Run the supporting chemometrics workflow
+
+This example uses a separate synthetic CSV with irregular sampling, replicates and missing measurements. It is not the fixed-checkpoint case plotted above.
 
 ```sh
 uv sync --locked
@@ -49,4 +74,4 @@ uv run --locked ruff format --check .
 python3 -B scripts/check_git_content.py --staged
 ```
 
-The staged-content guard blocks common data, binary, and generated paths, even when force-staged. Its only CSV exception is the exact reviewed fixture, checked by SHA-256. It checks the index and is not installed as a hook. It cannot recognize private information pasted into prose or source code; review staged content before committing.
+The staged-content guard blocks common data, binary, and generated paths, even when force-staged. It allows exactly one synthetic CSV fixture and the generated SVG above, by path and SHA-256. It checks the index and is not installed as a hook. It cannot recognize private information pasted into prose or source code; review staged content before committing.
